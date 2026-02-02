@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Определение IP и геолокации</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-map-marker-alt"></i> Определение IP и геолокации</h1>
+            <p class="subtitle">Узнайте свой IP-адрес и местоположение с помощью внешних API</p>
+        </header>
+
+        <main>
+            <div class="info-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-info-circle"></i> Информация о соединении</h2>
+                    <button id="refresh-btn" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Обновить данные
+                    </button>
+                </div>
+                
+                <!-- Секция с IP-адресом -->
+                <div class="data-section">
+                    <h3><i class="fas fa-network-wired"></i> IP-адрес</h3>
+                    <div class="data-row">
+                        <span class="label">Ваш IP-адрес:</span>
+                        <span id="ip-address" class="value loading">Загрузка...</span>
+                    </div>
+                </div>
+                
+                <!-- Секция с геолокацией -->
+                <div class="data-section">
+                    <h3><i class="fas fa-globe"></i> Геолокация</h3>
+                    <div class="data-grid">
+                        <div class="data-row">
+                            <span class="label">Страна:</span>
+                            <span id="country" class="value">—</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">Город:</span>
+                            <span id="city" class="value">—</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">Регион:</span>
+                            <span id="region" class="value">—</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">Провайдер:</span>
+                            <span id="org" class="value">—</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">Почтовый индекс:</span>
+                            <span id="postal" class="value">—</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Дополнительные данные (часовой пояс) -->
+                <div class="data-section">
+                    <h3><i class="fas fa-clock"></i> Часовой пояс</h3>
+                    <div class="data-row">
+                        <span class="label">Часовой пояс:</span>
+                        <span id="timezone" class="value">—</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="label">Местное время:</span>
+                        <span id="local-time" class="value">—</span>
+                    </div>
+                </div>
+                
+                <!-- Секция статуса -->
+                <div class="status-section">
+                    <h3><i class="fas fa-tasks"></i> Статус выполнения</h3>
+                    <div id="status" class="status-message">
+                        <div class="spinner"></div>
+                        <span>Инициализация приложения...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Панель управления -->
+            <div class="control-panel">
+                <button id="manual-refresh" class="btn btn-primary">
+                    <i class="fas fa-redo"></i> Запросить данные заново
+                </button>
+                <button id="copy-ip" class="btn btn-secondary">
+                    <i class="fas fa-copy"></i> Копировать IP
+                </button>
+                <button id="toggle-details" class="btn btn-secondary">
+                    <i class="fas fa-chevron-down"></i> Подробности
+                </button>
+            </div>
+            
+            <!-- Дополнительная информация -->
+            <div id="additional-info" class="additional-info hidden">
+                <h3><i class="fas fa-code"></i> Техническая информация</h3>
+                <div class="data-row">
+                    <span class="label">Используемые API:</span>
+                    <span class="value">api.ipify.org (IP) и ipinfo.io (геолокация)</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">Метод запроса:</span>
+                    <span class="value">Fetch API с обработкой ошибок</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">Формат данных:</span>
+                    <span class="value">JSON</span>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Практическая работа: Определение IP-адреса и геолокации с помощью Fetch API</p>
+            <p class="api-info">
+                <i class="fas fa-external-link-alt"></i> 
+                Используются публичные API: 
+                <a href="https://api.ipify.org" target="_blank">api.ipify.org</a> и 
+                <a href="https://ipinfo.io" target="_blank">ipinfo.io</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
